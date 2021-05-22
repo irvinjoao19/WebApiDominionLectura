@@ -107,7 +107,7 @@ namespace WebApiFenosa.Controllers
         }
 
         [HttpPost]
-        [Route("SaveEstadoMovil")]
+        [Route("SaveOperarioBattery")]
         public IHttpActionResult SaveEstadoMovil(EstadoMovil estadoMovil)
         {
             Mensaje mensaje = ServiciosDA.SaveEstadoMovil(estadoMovil);
@@ -200,7 +200,7 @@ namespace WebApiFenosa.Controllers
         [Route("SaveCliente")]
         public IHttpActionResult SaveCliente(GrandesClientes c)
         {
-			Mensaje m = MigrationDA.SaveCliente(c);
+			Mensaje m = MigrationDA.SaveClienteNew(c);
 			if (m != null)				 
 				return Ok(m);
 			else return BadRequest("Error");			
@@ -293,6 +293,27 @@ namespace WebApiFenosa.Controllers
             catch (Exception e)
             {
                 throw e;
+            }
+        }
+
+
+        [HttpPost]
+        [Route("SaveRegistro")]
+        public IHttpActionResult SaveRegistro(Registro r)
+        {
+            try
+            {  
+                Mensaje mensaje = MigrationDA.SaveRegistroRxNew(r);
+
+                if (mensaje != null)
+                {
+                    return Ok(mensaje);
+                }
+                else return BadRequest("Registro repetido");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
             }
         }
     }

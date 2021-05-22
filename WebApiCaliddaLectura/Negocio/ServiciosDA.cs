@@ -123,9 +123,11 @@ namespace Negocio
                     int a = cmd.ExecuteNonQuery();
                     if (a == 1)
                     {
-                        m = new Mensaje();
-                        m.codigo = 1;
-                        m.mensaje = "Enviado";
+                        m = new Mensaje
+                        {
+                            codigo = (e.id == 0) ? 0 : e.id,
+                            mensaje = "Enviado"
+                        };
                     }
 
                     cn.Close();
@@ -159,9 +161,11 @@ namespace Negocio
 
                     if (a == 1)
                     {
-                        m = new Mensaje();
-                        m.codigo = 1;
-                        m.mensaje = "Enviado";
+                        m = new Mensaje
+                        {
+                            codigo = (e.id == 0) ? 0 : e.id,
+                            mensaje = "Enviado"
+                        };
                     }
 
                     cn.Close();

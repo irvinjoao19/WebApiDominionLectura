@@ -29,19 +29,19 @@ namespace Negocio
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.Add("@Suministro", SqlDbType.VarChar).Value = suministro;
                         SqlDataReader rd = cmd.ExecuteReader();
-                        if (rd.HasRows)
+
+                        while (rd.Read())
                         {
-                            while (rd.Read())
+                            mensaje = new Mensaje()
                             {
-                                mensaje = new Mensaje()
-                                {
-                                    codigo = rd.GetInt32(0),
-                                    mensaje = (rd.GetInt32(0) == 0 ? "Enviado" : "No puedes cortar")
-                                };
-                            }
+                                codigo = rd.GetInt32(0),
+                                mensaje = (rd.GetInt32(0) == 0 ? "Enviado" : "No puedes cortar")
+                            };
                         }
+
                         rd.Close();
                     }
+                    cn.Close();
                 }
                 return mensaje;
             }
@@ -70,7 +70,7 @@ namespace Negocio
                     cmdVersion.CommandText = "USP_GET_VERSION";
                     cmdVersion.Parameters.Add("@version", SqlDbType.VarChar).Value = version;
 
-                    SqlDataReader drVersion = cmdVersion.ExecuteReader();
+                    var drVersion = cmdVersion.ExecuteReader();
                     if (!drVersion.HasRows)
                     {
                         migracion.mensaje = "Actualizar Versión del Aplicativo.";
@@ -82,7 +82,7 @@ namespace Negocio
                         cmdServicio.CommandTimeout = 0;
                         cmdServicio.CommandType = CommandType.StoredProcedure;
                         cmdServicio.CommandText = "USP_SERVICIOS";
-                        SqlDataReader drServicio = cmdServicio.ExecuteReader();
+                        var drServicio = cmdServicio.ExecuteReader();
                         if (drServicio.HasRows)
                         {
                             List<Servicio> servicio = new List<Servicio>();
@@ -98,6 +98,7 @@ namespace Negocio
                             }
                             migracion.servicios = servicio;
                         }
+                        drServicio.Close();
 
                         // Parametro
 
@@ -105,7 +106,7 @@ namespace Negocio
                         cmdParametro.CommandTimeout = 0;
                         cmdParametro.CommandType = CommandType.StoredProcedure;
                         cmdParametro.CommandText = "USP_PARAMETROS";
-                        SqlDataReader drParametro = cmdParametro.ExecuteReader();
+                        var drParametro = cmdParametro.ExecuteReader();
                         if (drParametro.HasRows)
                         {
                             List<Parametro> parametro = new List<Parametro>();
@@ -120,6 +121,7 @@ namespace Negocio
                             }
                             migracion.parametros = parametro;
                         }
+                        drParametro.Close();
 
                         // Suministro
                         SqlCommand cmdSuministro = con.CreateCommand();
@@ -127,7 +129,7 @@ namespace Negocio
                         cmdSuministro.CommandType = CommandType.StoredProcedure;
                         cmdSuministro.CommandText = "USP_LIST_SUMINISTRO";
                         cmdSuministro.Parameters.Add("@ID_Operario", SqlDbType.Int).Value = operarioId;
-                        SqlDataReader drSuministro = cmdSuministro.ExecuteReader();
+                        var drSuministro = cmdSuministro.ExecuteReader();
                         if (drSuministro.HasRows)
                         {
                             List<Suministro> suministro = new List<Suministro>();
@@ -171,6 +173,7 @@ namespace Negocio
                             }
                             migracion.suministroLecturas = suministro;
                         }
+                        drSuministro.Close();
 
                         // SuministroCorte 
                         SqlCommand cmdCortes = con.CreateCommand();
@@ -179,7 +182,7 @@ namespace Negocio
                         cmdCortes.CommandText = "USP_LIST_SUMINISTRO_CORTES";
                         cmdCortes.Parameters.Add("@ID_Operario", SqlDbType.Int).Value = operarioId;
                         cmdCortes.Parameters.Add("@Tipo", SqlDbType.VarChar).Value = "3";
-                        SqlDataReader drCortes = cmdCortes.ExecuteReader();
+                        var drCortes = cmdCortes.ExecuteReader();
                         if (drCortes.HasRows)
                         {
                             List<Suministro> suministroCorte = new List<Suministro>();
@@ -215,6 +218,7 @@ namespace Negocio
                             }
                             migracion.suministroCortes = suministroCorte;
                         }
+                        drCortes.Close();
 
                         // SuministroReconexiones
                         SqlCommand cmdReconexiones = con.CreateCommand();
@@ -224,7 +228,7 @@ namespace Negocio
                         cmdReconexiones.Parameters.Add("@ID_Operario", SqlDbType.Int).Value = operarioId;
                         cmdReconexiones.Parameters.Add("@Tipo", SqlDbType.VarChar).Value = "4";
 
-                        SqlDataReader drReconexiones = cmdReconexiones.ExecuteReader();
+                        var drReconexiones = cmdReconexiones.ExecuteReader();
                         if (drReconexiones.HasRows)
                         {
                             List<Suministro> suministroReconexiones = new List<Suministro>();
@@ -260,6 +264,7 @@ namespace Negocio
                             }
                             migracion.suministroReconexiones = suministroReconexiones;
                         }
+                        drReconexiones.Close();
 
                         // Tipo Lectura
 
@@ -267,7 +272,7 @@ namespace Negocio
                         cmdTipo.CommandTimeout = 0;
                         cmdTipo.CommandType = CommandType.StoredProcedure;
                         cmdTipo.CommandText = "USP_LIST_TIPO_LECTURA";
-                        SqlDataReader drTipo = cmdTipo.ExecuteReader();
+                        var drTipo = cmdTipo.ExecuteReader();
                         if (drTipo.HasRows)
                         {
                             List<TipoLectura> tipoLectura = new List<TipoLectura>();
@@ -283,6 +288,7 @@ namespace Negocio
                             }
                             migracion.tipoLecturas = tipoLectura;
                         }
+                        drTipo.Close();
 
                         //Detalle Grupo
 
@@ -290,7 +296,7 @@ namespace Negocio
                         cmdGrupo.CommandTimeout = 0;
                         cmdGrupo.CommandType = CommandType.StoredProcedure;
                         cmdGrupo.CommandText = "USP_LIST_DETALLE_GRUPO";
-                        SqlDataReader rdGrupo = cmdGrupo.ExecuteReader();
+                        var rdGrupo = cmdGrupo.ExecuteReader();
                         if (rdGrupo.HasRows)
                         {
                             List<DetalleGrupo> detalleGrupo = new List<DetalleGrupo>();
@@ -317,6 +323,7 @@ namespace Negocio
                             }
                             migracion.detalleGrupos = detalleGrupo;
                         }
+                        rdGrupo.Close();
                         // Reparto
 
                         SqlCommand cmdReparto = con.CreateCommand();
@@ -324,7 +331,7 @@ namespace Negocio
                         cmdReparto.CommandType = CommandType.StoredProcedure;
                         cmdReparto.CommandText = "USP_LIST_REPARTO";
                         cmdReparto.Parameters.AddWithValue("@id_operario_reparto", operarioId);
-                        SqlDataReader drReparto = cmdReparto.ExecuteReader();
+                        var drReparto = cmdReparto.ExecuteReader();
                         if (drReparto.HasRows)
                         {
                             List<Reparto> reparto = new List<Reparto>();
@@ -353,6 +360,7 @@ namespace Negocio
                             }
                             migracion.repartoLectura = reparto;
                         }
+                        drReparto.Close();
 
                         // MOTIVO
 
@@ -360,7 +368,7 @@ namespace Negocio
                         cmdM.CommandTimeout = 0;
                         cmdM.CommandType = CommandType.StoredProcedure;
                         cmdM.CommandText = "USP_LIST_MOTIVO";
-                        SqlDataReader drM = cmdM.ExecuteReader();
+                        var drM = cmdM.ExecuteReader();
                         if (drM.HasRows)
                         {
                             List<Motivo> m = new List<Motivo>();
@@ -377,6 +385,7 @@ namespace Negocio
                             }
                             migracion.motivos = m;
                         }
+                        drM.Close();
 
                         // FORMATO
 
@@ -384,7 +393,7 @@ namespace Negocio
                         cmdF.CommandTimeout = 0;
                         cmdF.CommandType = CommandType.StoredProcedure;
                         cmdF.CommandText = "Movil_List_Formato_Cargo";
-                        SqlDataReader drF = cmdF.ExecuteReader();
+                        var drF = cmdF.ExecuteReader();
                         if (drF.HasRows)
                         {
                             List<FormatoCargo> f = new List<FormatoCargo>();
@@ -401,6 +410,7 @@ namespace Negocio
                             }
                             migracion.formatos = f;
                         }
+                        drF.Close();
 
                         // CLIENTES
 
@@ -409,7 +419,7 @@ namespace Negocio
                         cmdC.CommandType = CommandType.StoredProcedure;
                         cmdC.CommandText = "USP_LIST_GRANDES_CLIENTE";
                         cmdC.Parameters.Add("@operarioId", SqlDbType.Int).Value = operarioId;
-                        SqlDataReader drC = cmdC.ExecuteReader();
+                        var drC = cmdC.ExecuteReader();
                         if (drC.HasRows)
                         {
                             List<GrandesClientes> c = new List<GrandesClientes>();
@@ -468,12 +478,13 @@ namespace Negocio
 
                             migracion.clientes = c;
                         }
+                        drC.Close();
 
                         SqlCommand cmdMa = con.CreateCommand();
                         cmdMa.CommandTimeout = 0;
                         cmdMa.CommandType = CommandType.StoredProcedure;
                         cmdMa.CommandText = "USP_LIST_MARCA_MEDIDOR";
-                        SqlDataReader drMa = cmdMa.ExecuteReader();
+                        var drMa = cmdMa.ExecuteReader();
                         if (drMa.HasRows)
                         {
                             List<Marca> m = new List<Marca>();
@@ -488,10 +499,12 @@ namespace Negocio
 
                             migracion.marcas = m;
                         }
-
+                        drMa.Close();
 
                         migracion.mensaje = "Sincronización Completada.";
                     }
+
+                    drVersion.Close();
                     con.Close();
                 }
                 return migracion;
@@ -832,36 +845,37 @@ namespace Negocio
                             cmd.Parameters.Add("@Registro_Desplaza", SqlDbType.VarChar).Value = r.registro_Desplaza;
                             cmd.Parameters.Add("@Suministro_Numero", SqlDbType.Int).Value = r.suministro_Numero;
                             cmd.Parameters.Add("@LecturaManual", SqlDbType.Int).Value = r.lecturaManual;
-                            SqlDataReader dr = cmd.ExecuteReader();
+                            var dr = cmd.ExecuteReader();
 
-                            if (dr.HasRows)
+                            while (dr.Read())
                             {
-                                while (dr.Read())
+                                lastId = dr.GetInt32(0);
+                                if (lastId != 0)
                                 {
-                                    lastId = dr.GetInt32(0);
-                                    if (lastId != 0)
+                                    m = new Mensaje();
+
+                                    foreach (var p in r.photos)
                                     {
-                                        m = new Mensaje();
-
-                                        foreach (var p in r.photos)
+                                        if (p.estado == 1)
                                         {
-                                            if (p.estado == 1)
-                                            {
-                                                SqlCommand cmds = con.CreateCommand();
-                                                cmds.CommandType = CommandType.StoredProcedure;
-                                                cmds.CommandText = "USP_SAVE_REGISTRO_PHOTO_LECTURA";
-                                                cmds.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
-                                                cmds.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = p.rutaFoto;
-                                                cmds.Parameters.Add("@latitud", SqlDbType.VarChar).Value = p.latitud;
-                                                cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
-                                                cmds.ExecuteNonQuery();
-                                            }
+                                            SqlCommand cmds = con.CreateCommand();
+                                            cmds.CommandType = CommandType.StoredProcedure;
+                                            cmds.CommandText = "USP_SAVE_REGISTRO_PHOTO_LECTURA";
+                                            cmds.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
+                                            cmds.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = p.rutaFoto;
+                                            cmds.Parameters.Add("@latitud", SqlDbType.VarChar).Value = p.latitud;
+                                            cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
+                                            cmds.ExecuteNonQuery();
                                         }
-
-                                        m.mensaje = "Datos Enviados";
                                     }
+                                    m.codigo = r.iD_Suministro;
+                                    m.codigoRetorno = r.tipo;
+                                    m.mensaje = "Datos Enviados";
                                 }
                             }
+
+                            dr.Close();
+
                         }
                     }
                     else if (r.tipo == 3 || r.tipo == 4)
@@ -891,34 +905,35 @@ namespace Negocio
                             cmd.Parameters.Add("@Suministro_Numero", SqlDbType.Int).Value = r.suministro_Numero;
                             cmd.Parameters.Add("@motivoId", SqlDbType.Int).Value = r.motivoId;
                             cmd.Parameters.Add("@parentId", SqlDbType.Int).Value = r.parentId;
-                            SqlDataReader dr = cmd.ExecuteReader();
-                            if (dr.HasRows)
-                            {
-                                while (dr.Read())
-                                {
-                                    lastId = dr.GetInt32(0);
-                                    if (lastId != 0)
-                                    {
-                                        m = new Mensaje();
-                                        foreach (var p in r.photos)
-                                        {
-                                            if (p.estado == 1)
-                                            {
-                                                SqlCommand cmds = con.CreateCommand();
-                                                cmds.CommandType = CommandType.StoredProcedure;
-                                                cmds.CommandText = "USP_SAVE_REGISTRO_PHOTO";
-                                                cmds.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
-                                                cmds.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = p.rutaFoto;
-                                                cmds.Parameters.Add("@latitud", SqlDbType.VarChar).Value = p.latitud;
-                                                cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
-                                                cmds.ExecuteNonQuery();
-                                            }
+                            var dr = cmd.ExecuteReader();
 
+                            while (dr.Read())
+                            {
+                                lastId = dr.GetInt32(0);
+                                if (lastId != 0)
+                                {
+                                    m = new Mensaje();
+                                    foreach (var p in r.photos)
+                                    {
+                                        if (p.estado == 1)
+                                        {
+                                            SqlCommand cmds = con.CreateCommand();
+                                            cmds.CommandType = CommandType.StoredProcedure;
+                                            cmds.CommandText = "USP_SAVE_REGISTRO_PHOTO";
+                                            cmds.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
+                                            cmds.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = p.rutaFoto;
+                                            cmds.Parameters.Add("@latitud", SqlDbType.VarChar).Value = p.latitud;
+                                            cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
+                                            cmds.ExecuteNonQuery();
                                         }
-                                        m.mensaje = "Datos Enviados";
+
                                     }
+                                    m.codigo = r.iD_Suministro;
+                                    m.codigoRetorno = r.tipo;
+                                    m.mensaje = "Datos Enviados";
                                 }
                             }
+                            dr.Close();
                         }
                     }
                     else if (r.tipo == 5)
@@ -1009,32 +1024,33 @@ namespace Negocio
                             cmd.Parameters.Add("@suministro_observacion", SqlDbType.VarChar).Value = r.registro_Observacion;
                             cmd.Parameters.Add("@fecha_movil", SqlDbType.VarChar).Value = r.registro_Fecha_SQLITE;
                             SqlDataReader dr = cmd.ExecuteReader();
-                            if (dr.HasRows)
+
+                            while (dr.Read())
                             {
-                                while (dr.Read())
+                                lastId = dr.GetInt32(0);
+                                if (lastId != 0)
                                 {
-                                    lastId = dr.GetInt32(0);
-                                    if (lastId != 0)
+                                    m = new Mensaje();
+                                    foreach (var p in r.photos)
                                     {
-                                        m = new Mensaje();
-                                        foreach (var p in r.photos)
+                                        if (p.estado == 1)
                                         {
-                                            if (p.estado == 1)
-                                            {
-                                                SqlCommand cmds = con.CreateCommand();
-                                                cmds.CommandType = CommandType.StoredProcedure;
-                                                cmds.CommandText = "USP_SAVE_REGISTRO_PHOTO_LECTURA";
-                                                cmds.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
-                                                cmds.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = p.rutaFoto;
-                                                cmds.Parameters.Add("@latitud", SqlDbType.VarChar).Value = p.latitud;
-                                                cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
-                                                cmds.ExecuteNonQuery();
-                                            }
+                                            SqlCommand cmds = con.CreateCommand();
+                                            cmds.CommandType = CommandType.StoredProcedure;
+                                            cmds.CommandText = "USP_SAVE_REGISTRO_PHOTO_LECTURA";
+                                            cmds.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
+                                            cmds.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = p.rutaFoto;
+                                            cmds.Parameters.Add("@latitud", SqlDbType.VarChar).Value = p.latitud;
+                                            cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
+                                            cmds.ExecuteNonQuery();
                                         }
-                                        m.mensaje = "Datos Enviados";
                                     }
+                                    m.codigo = r.iD_Suministro;
+                                    m.codigoRetorno = r.tipo;
+                                    m.mensaje = "Datos Enviados";
                                 }
                             }
+                            dr.Close();
                         }
                     }
                     else if (r.tipo == 8)
@@ -1073,6 +1089,8 @@ namespace Negocio
                                                 cmds.ExecuteNonQuery();
                                             }
                                         }
+                                        m.codigo = r.iD_Suministro;
+                                        m.codigoRetorno = r.tipo;
                                         m.mensaje = "Datos Enviados";
                                     }
                                 }
@@ -1113,6 +1131,8 @@ namespace Negocio
                                             cmdP.ExecuteNonQuery();
 
                                         }
+                                        m.codigo = r.iD_Suministro;
+                                        m.codigoRetorno = r.tipo;
                                         m.mensaje = "Datos Enviados";
                                     }
                                 }
@@ -1123,7 +1143,7 @@ namespace Negocio
                 }
                 return m;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 throw;
             }
@@ -1180,9 +1200,11 @@ namespace Negocio
                         int a = cmd.ExecuteNonQuery();
                         if (a == 1)
                         {
-                            m = new Mensaje();
-                            m.codigo = r.clienteId;
-                            m.mensaje = "Enviado";
+                            m = new Mensaje
+                            {
+                                codigo = r.clienteId,
+                                mensaje = "Enviado"
+                            };
                         }
                     }
 
@@ -1249,9 +1271,11 @@ namespace Negocio
                         int a = cmd.ExecuteNonQuery();
                         if (a == 1)
                         {
-                            m = new Mensaje();
-                            m.codigo = r.clienteId;
-                            m.mensaje = "Enviado";
+                            m = new Mensaje
+                            {
+                                codigo = r.clienteId,
+                                mensaje = "Enviado"
+                            };
                         }
                     }
 
@@ -1279,7 +1303,7 @@ namespace Negocio
                         cmd.CommandTimeout = 0;
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
-                        SqlDataReader rd = cmd.ExecuteReader();
+                        var rd = cmd.ExecuteReader();
                         if (rd.HasRows)
                         {
                             while (rd.Read())
@@ -1302,7 +1326,7 @@ namespace Negocio
             }
         }
 
-        public static Mensaje VerificarClienteNew(int id,string fecha)
+        public static Mensaje VerificarClienteNew(int id, string fecha)
         {
             try
             {
@@ -1317,7 +1341,7 @@ namespace Negocio
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
                         cmd.Parameters.Add("@fecha", SqlDbType.VarChar).Value = fecha;
-                        SqlDataReader rd = cmd.ExecuteReader();
+                        var rd = cmd.ExecuteReader();
                         if (rd.HasRows)
                         {
                             while (rd.Read())
