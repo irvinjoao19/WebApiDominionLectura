@@ -55,9 +55,10 @@ namespace Negocio
         {
             try
             {
-                Migracion migracion = new Migracion();
-
-                migracion.migrationId = 1;
+                Migracion migracion = new Migracion
+                {
+                    migrationId = 1
+                };
 
                 using (SqlConnection con = new SqlConnection(db))
                 {
@@ -212,6 +213,12 @@ namespace Negocio
                                     fechaAsignacion = drCortes.GetString(18),
                                     primeraReconexion = drCortes.GetString(19),
                                     avisoCorte = drCortes.GetString(20),
+                                    fechaVencimiento = drCortes.GetDateTime(21).ToString("dd/MM/yyyy HH:mm"),
+                                    tiempoVencimiento = drCortes.GetString(22),
+                                    fechaAviso = drCortes.GetDateTime(23).ToString("dd/MM/yyyy"),
+                                    horaAviso = drCortes.GetString(24),
+                                    codificacion = drCortes.GetString(25),
+                                    vence = drCortes.GetString(26),
                                     orden = y++,
                                     activo = 1
                                 });
@@ -258,6 +265,12 @@ namespace Negocio
                                     fechaAsignacion = drReconexiones.GetString(18),
                                     primeraReconexion = drReconexiones.GetString(19),
                                     avisoCorte = drReconexiones.GetString(20),
+                                    fechaVencimiento = drReconexiones.GetDateTime(21).ToString("dd/MM/yyyy HH:mm"),
+                                    tiempoVencimiento = drReconexiones.GetString(22),
+                                    fechaAviso = drReconexiones.GetDateTime(23).ToString("dd/MM/yyyy"),
+                                    horaAviso = drReconexiones.GetString(24),
+                                    codificacion = drReconexiones.GetString(25),
+                                    vence = drReconexiones.GetString(26),
                                     orden = z++,
                                     activo = 1
                                 });
@@ -564,6 +577,12 @@ namespace Negocio
                                 fechaAsignacion = dr.GetString(18),
                                 primeraReconexion = dr.GetString(19),
                                 avisoCorte = dr.GetString(20),
+                                fechaVencimiento = dr.GetDateTime(21).ToString("dd/MM/yyyy HH:mm"),
+                                tiempoVencimiento = dr.GetString(22),
+                                fechaAviso = dr.GetDateTime(23).ToString("dd/MM/yyyy"),
+                                horaAviso = dr.GetString(24),
+                                codificacion = dr.GetString(25),
+                                vence = dr.GetString(26),
                                 orden = i++,
                                 activo = 1
                             });
@@ -579,35 +598,41 @@ namespace Negocio
                     cmdR.Parameters.Add("@Tipo", SqlDbType.VarChar).Value = "4";
                     SqlDataReader drR = cmdR.ExecuteReader();
 
-                    if (dr.HasRows)
+                    if (drR.HasRows)
                     {
                         List<Suministro> suministroReconexiones = new List<Suministro>();
                         int y = 1;
-                        while (dr.Read())
+                        while (drR.Read())
                         {
                             suministroReconexiones.Add(new Suministro()
                             {
-                                iD_Suministro = dr.GetInt32(0),
-                                suministro_Numero = dr.GetString(1),
-                                suministro_Medidor = dr.GetString(2),
-                                suministro_Cliente = dr.GetString(3),
-                                suministro_Direccion = dr.GetString(4),
-                                suministro_UnidadLectura = dr.GetString(5),
-                                suministro_TipoProceso = dr.GetString(6),
-                                suministro_LecturaMinima = dr.GetString(7),
-                                suministro_LecturaMaxima = dr.GetString(8),
-                                suministro_Fecha_Reg_Movil = dr.GetDateTime(9).ToString("dd/MM/yyyy"),
-                                suministro_UltimoMes = dr.GetString(10),
-                                suministro_NoCortar = dr.GetInt32(11),
-                                estado = dr.GetInt32(12),
-                                suministroOperario_Orden = dr.GetInt32(13),
-                                latitud = dr.GetString(14),
-                                longitud = dr.GetString(15),
+                                iD_Suministro = drR.GetInt32(0),
+                                suministro_Numero = drR.GetString(1),
+                                suministro_Medidor = drR.GetString(2),
+                                suministro_Cliente = drR.GetString(3),
+                                suministro_Direccion = drR.GetString(4),
+                                suministro_UnidadLectura = drR.GetString(5),
+                                suministro_TipoProceso = drR.GetString(6),
+                                suministro_LecturaMinima = drR.GetString(7),
+                                suministro_LecturaMaxima = drR.GetString(8),
+                                suministro_Fecha_Reg_Movil = drR.GetDateTime(9).ToString("dd/MM/yyyy"),
+                                suministro_UltimoMes = drR.GetString(10),
+                                suministro_NoCortar = drR.GetInt32(11),
+                                estado = drR.GetInt32(12),
+                                suministroOperario_Orden = drR.GetInt32(13),
+                                latitud = drR.GetString(14),
+                                longitud = drR.GetString(15),
                                 telefono = "",
                                 nota = "",
-                                fechaAsignacion = dr.GetString(18),
-                                primeraReconexion = dr.GetString(19),
-                                avisoCorte = dr.GetString(20),
+                                fechaAsignacion = drR.GetString(18),
+                                primeraReconexion = drR.GetString(19),
+                                avisoCorte = drR.GetString(20),
+                                fechaVencimiento = drR.GetDateTime(21).ToString("dd/MM/yyyy HH:mm"),
+                                tiempoVencimiento = drR.GetString(22),
+                                fechaAviso = drR.GetDateTime(23).ToString("dd/MM/yyyy"),
+                                horaAviso = drR.GetString(24),
+                                codificacion = drR.GetString(25),
+                                vence = drR.GetString(26),
                                 orden = y++,
                                 activo = 1
                             });
@@ -905,6 +930,8 @@ namespace Negocio
                             cmd.Parameters.Add("@Suministro_Numero", SqlDbType.Int).Value = r.suministro_Numero;
                             cmd.Parameters.Add("@motivoId", SqlDbType.Int).Value = r.motivoId;
                             cmd.Parameters.Add("@parentId", SqlDbType.Int).Value = r.parentId;
+                            cmd.Parameters.Add("@nombre", SqlDbType.VarChar).Value = r.nombre;
+                            cmd.Parameters.Add("@dni", SqlDbType.VarChar).Value = r.dni;
                             var dr = cmd.ExecuteReader();
 
                             while (dr.Read())

@@ -31,7 +31,7 @@ namespace Entidades
         public int valida5 { get; set; }
         public int valida6 { get; set; }
         public int tipoCliente { get; set; }
-        public int flagObservada { get; set; }        
+        public int flagObservada { get; set; }
         //Suminitro Corte        
         public int suministro_NoCortar { get; set; }
         // Lo que separa de Lectura y Cortes
@@ -49,5 +49,11 @@ namespace Entidades
         public string fechaAsignacion { get; set; }
         public string primeraReconexion { get; set; }
         public string avisoCorte { get; set; }
+        public string fechaVencimiento { get; set; }
+        public string tiempoVencimiento { get; set; }
+        public string fechaAviso { get; set; }
+        public string horaAviso { get; set; }
+        public string codificacion { get; set; }
+        public string vence { get; set; }
     }
 }

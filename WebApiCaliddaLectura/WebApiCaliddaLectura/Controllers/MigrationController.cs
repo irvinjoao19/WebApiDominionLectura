@@ -10,7 +10,7 @@ using System.Web;
 using System.Web.Http;
 namespace WebApiFenosa.Controllers
 {
-	[RoutePrefix("api/Migration")]
+    [RoutePrefix("api/Migration")]
     public class MigrationController : ApiController
     {
 
@@ -200,10 +200,10 @@ namespace WebApiFenosa.Controllers
         [Route("SaveCliente")]
         public IHttpActionResult SaveCliente(GrandesClientes c)
         {
-			Mensaje m = MigrationDA.SaveClienteNew(c);
-			if (m != null)				 
-				return Ok(m);
-			else return BadRequest("Error");			
+            Mensaje m = MigrationDA.SaveClienteNew(c);
+            if (m != null)
+                return Ok(m);
+            else return BadRequest("Error");
         }
 
         [HttpPost]
@@ -274,9 +274,9 @@ namespace WebApiFenosa.Controllers
                 return BadRequest(ex.Message);
             }
         }
-		
-		
-		[HttpPost]
+
+
+        [HttpPost]
         [Route("SavePhotos")]
         public IHttpActionResult SaveInspeccionesPhoto()
         {
@@ -290,10 +290,34 @@ namespace WebApiFenosa.Controllers
                 }
                 return Ok("Enviado");
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                return NotFound();
             }
+        }
+
+        [Route("SaveFile")]
+        [HttpPost]
+        public IHttpActionResult SaveFile()
+         {
+             try
+             {
+                 GuardarArchivo model = new GuardarArchivo(HttpContext.Current);
+             
+                 if (model.Foto != null)
+                 {
+                     var data = GuardarArchivo.SaveFile(path, model.Foto);
+                     return Ok("Enviado");             
+                 }
+                 else
+                 {
+                     return BadRequest("Error intentarlo de nuevo");
+                 }
+             }
+             catch (Exception ex)
+             {
+                 return BadRequest(ex.Message);
+             }
         }
 
 
@@ -302,7 +326,7 @@ namespace WebApiFenosa.Controllers
         public IHttpActionResult SaveRegistro(Registro r)
         {
             try
-            {  
+            {
                 Mensaje mensaje = MigrationDA.SaveRegistroRxNew(r);
 
                 if (mensaje != null)
