@@ -36,6 +36,8 @@ namespace Entidades
         public int parentId { get; set; }
         public string nombre { get; set; }
         public string dni { get; set; }
+        public string fechaInicio { get; set; }
+        public string fechaFinal { get; set; }
         public List<RegistroPhoto> photos { get; set; }
         public RegistroRecibo recibo { get; set; }
     }

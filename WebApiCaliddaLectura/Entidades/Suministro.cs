@@ -55,5 +55,8 @@ namespace Entidades
         public string horaAviso { get; set; }
         public string codificacion { get; set; }
         public string vence { get; set; }
+
+        public string namePhoto { get; set; }
+        public string lecturaId { get; set; }
     }
 }

@@ -168,6 +168,8 @@ namespace Negocio
                                     telefono = drSuministro.GetString(26),
                                     nota = drSuministro.GetString(27),
                                     fechaAsignacion = drSuministro.GetString(28),
+                                    namePhoto = drSuministro.GetString(29),
+                                    lecturaId = drSuministro.GetString(30),
                                     orden = i++,
                                     activo = 1
                                 });
@@ -701,6 +703,11 @@ namespace Negocio
                                 flagObservada = drSuministro.GetInt32(23),
                                 latitud = drSuministro.GetString(24),
                                 longitud = drSuministro.GetString(25),
+                                telefono = drSuministro.GetString(26),
+                                nota = drSuministro.GetString(27),
+                                fechaAsignacion = drSuministro.GetString(28),
+                                namePhoto = drSuministro.GetString(29),
+                                lecturaId = drSuministro.GetString(30),
                                 orden = i++,
                                 activo = 1
                             });
@@ -932,6 +939,8 @@ namespace Negocio
                             cmd.Parameters.Add("@parentId", SqlDbType.Int).Value = r.parentId;
                             cmd.Parameters.Add("@nombre", SqlDbType.VarChar).Value = r.nombre;
                             cmd.Parameters.Add("@dni", SqlDbType.VarChar).Value = r.dni;
+                            cmd.Parameters.Add("@fechaInicio", SqlDbType.VarChar).Value = r.fechaInicio;
+                            cmd.Parameters.Add("@fechaFinal", SqlDbType.VarChar).Value = r.fechaFinal;
                             var dr = cmd.ExecuteReader();
 
                             while (dr.Read())
