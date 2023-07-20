@@ -221,6 +221,7 @@ namespace Negocio
                                     horaAviso = drCortes.GetString(24),
                                     codificacion = drCortes.GetString(25),
                                     vence = drCortes.GetString(26),
+                                    suministroTomarFoto = drCortes.GetInt32(27),
                                     orden = y++,
                                     activo = 1
                                 });
@@ -273,6 +274,7 @@ namespace Negocio
                                     horaAviso = drReconexiones.GetString(24),
                                     codificacion = drReconexiones.GetString(25),
                                     vence = drReconexiones.GetString(26),
+                                    suministroTomarFoto = drReconexiones.GetInt32(27),
                                     orden = z++,
                                     activo = 1
                                 });
@@ -585,6 +587,7 @@ namespace Negocio
                                 horaAviso = dr.GetString(24),
                                 codificacion = dr.GetString(25),
                                 vence = dr.GetString(26),
+                                suministroTomarFoto = dr.GetInt32(27),
                                 orden = i++,
                                 activo = 1
                             });
@@ -635,6 +638,7 @@ namespace Negocio
                                 horaAviso = drR.GetString(24),
                                 codificacion = drR.GetString(25),
                                 vence = drR.GetString(26),
+                                suministroTomarFoto = dr.GetInt32(27),
                                 orden = y++,
                                 activo = 1
                             });
@@ -743,8 +747,7 @@ namespace Negocio
                     SqlDataReader drSuministro = cmdSuministro.ExecuteReader();
                     if (drSuministro.HasRows)
                     {
-                        operario = new List<Operario>();
-                        int i = 1;
+                        operario = new List<Operario>(); 
                         while (drSuministro.Read())
                         {
                             operario.Add(new Operario()
@@ -790,9 +793,11 @@ namespace Negocio
 
                         if (a == 1)
                         {
-                            m = new Mensaje();
-                            m.codigo = 1;
-                            m.mensaje = "Operario Actualizado";
+                            m = new Mensaje
+                            {
+                                codigo = 1,
+                                mensaje = "Operario Actualizado"
+                            };
                         }
 
                     }
@@ -802,7 +807,7 @@ namespace Negocio
             }
             catch (Exception ex)
             {
-                throw;
+                throw ex;
             }
 
         }

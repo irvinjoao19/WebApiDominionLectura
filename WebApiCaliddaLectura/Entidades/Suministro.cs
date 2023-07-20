@@ -58,5 +58,6 @@ namespace Entidades
 
         public string namePhoto { get; set; }
         public string lecturaId { get; set; }
+        public int suministroTomarFoto { get; set; }
     }
 }
