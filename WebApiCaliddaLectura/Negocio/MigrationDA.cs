@@ -858,7 +858,7 @@ namespace Negocio
                 using (SqlConnection con = new SqlConnection(db))
                 {
                     con.Open();
-                    if (r.tipo == 2 || r.tipo == 1 || r.tipo == 9)
+                    if (r.tipo == 2 || r.tipo == 1 || r.tipo == 9 || r.tipo == 10 || r.tipo == 11)
                     {
                         using (SqlCommand cmd = new SqlCommand("USP_SAVE_REGISTRO_LECTURA", con))
                         {
@@ -1129,48 +1129,6 @@ namespace Negocio
                                                 cmds.Parameters.Add("@longitud", SqlDbType.VarChar).Value = p.longitud;
                                                 cmds.ExecuteNonQuery();
                                             }
-                                        }
-                                        m.codigo = r.iD_Suministro;
-                                        m.codigoRetorno = r.tipo;
-                                        m.mensaje = "Datos Enviados";
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    else if (r.tipo == 11)
-                    {
-                        using (SqlCommand cmd = new SqlCommand("USP_SAVE_SELFIE_REPARTO", con))
-                        {
-                            cmd.CommandTimeout = 0;
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = 1;
-                            cmd.Parameters.Add("@id_operario_reparto", SqlDbType.Int).Value = r.iD_Operario;
-                            cmd.Parameters.Add("@id_reparto", SqlDbType.Int).Value = r.iD_Suministro;
-                            cmd.Parameters.Add("@registro_fecha_sqlite", SqlDbType.VarChar).Value = r.registro_Fecha_SQLITE;
-                            cmd.Parameters.Add("@registro_latitud", SqlDbType.VarChar).Value = r.registro_Latitud;
-                            cmd.Parameters.Add("@registro_longitud", SqlDbType.VarChar).Value = r.registro_Longitud;
-                            cmd.Parameters.Add("@id_Observacion", SqlDbType.VarChar).Value = r.registro_Observacion;
-                            SqlDataReader dr = cmd.ExecuteReader();
-                            if (dr.HasRows)
-                            {
-                                while (dr.Read())
-                                {
-                                    lastId = dr.GetInt32(0);
-                                    if (lastId != 0)
-                                    {
-                                        m = new Mensaje();
-                                        foreach (var i in r.photos)
-                                        {
-                                            SqlCommand cmdP = con.CreateCommand();
-                                            cmdP.CommandType = CommandType.StoredProcedure;
-                                            cmdP.CommandText = "USP_SAVE_REGISTRO_REPARTO_FOTO";
-                                            cmdP.Parameters.Add("@ID_Registro", SqlDbType.Int).Value = lastId;
-                                            cmdP.Parameters.Add("@RutaFoto", SqlDbType.VarChar).Value = i.rutaFoto;
-                                            cmdP.Parameters.Add("@latitud", SqlDbType.VarChar).Value = i.latitud;
-                                            cmdP.Parameters.Add("@longitud", SqlDbType.VarChar).Value = i.longitud;
-                                            cmdP.ExecuteNonQuery();
-
                                         }
                                         m.codigo = r.iD_Suministro;
                                         m.codigoRetorno = r.tipo;

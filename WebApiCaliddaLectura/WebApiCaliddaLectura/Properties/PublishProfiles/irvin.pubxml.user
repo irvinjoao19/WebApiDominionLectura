@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
-Este archivo es utilizado por el proceso de paquete/publicación de nuestro proyecto Web. Puede personalizar el comportamiento de este proceso
-editando este archivo MSBuild. Para conocer más acerca de esto, visite http://go.microsoft.com/fwlink/?LinkID=208121. 
+https://go.microsoft.com/fwlink/?LinkID=208121. 
 -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <TimeStampOfAssociatedLegacyPublishXmlFile />
-    <_PublishTargetUrl>C:\inetpub\wwwroot\webApiDominionLecturas</_PublishTargetUrl>
+    <_PublishTargetUrl>C:\inetpub\wwwroot\webApiDominion</_PublishTargetUrl>
+    <History>True|2023-07-19T04:22:31.7898084Z;True|2022-08-22T23:26:29.5429713-05:00;True|2022-08-17T20:46:16.0514696-05:00;True|2022-02-03T16:14:24.5619994-05:00;True|2022-02-03T12:49:26.7512387-05:00;True|2021-05-28T19:56:18.2298214-05:00;True|2021-05-28T19:15:53.8209573-05:00;True|2021-05-27T13:26:01.7567581-05:00;True|2021-05-27T13:12:57.6074638-05:00;True|2021-05-25T13:53:50.6835397-05:00;False|2021-05-25T13:53:15.0490240-05:00;True|2021-05-25T12:42:00.7033857-05:00;False|2021-05-25T12:41:15.3252116-05:00;</History>
+    <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="Areas/HelpPage/HelpPage.css">
@@ -79,10 +79,10 @@ editando este archivo MSBuild. Para conocer más acerca de esto, visite http://g
       <publishTime>07/16/2018 16:26:20</publishTime>
     </File>
     <File Include="bin/Entidades.dll">
-      <publishTime>10/30/2020 10:56:21</publishTime>
+      <publishTime>07/18/2023 23:22:28</publishTime>
     </File>
     <File Include="bin/Entidades.pdb">
-      <publishTime>10/30/2020 10:56:21</publishTime>
+      <publishTime>07/18/2023 23:22:28</publishTime>
     </File>
     <File Include="bin/EntityFramework.dll">
       <publishTime>07/16/2018 16:26:33</publishTime>
@@ -199,10 +199,10 @@ editando este archivo MSBuild. Para conocer más acerca de esto, visite http://g
       <publishTime>07/16/2018 16:26:17</publishTime>
     </File>
     <File Include="bin/Negocio.dll">
-      <publishTime>10/30/2020 10:56:21</publishTime>
+      <publishTime>07/18/2023 23:22:28</publishTime>
     </File>
     <File Include="bin/Negocio.pdb">
-      <publishTime>10/30/2020 10:56:21</publishTime>
+      <publishTime>07/18/2023 23:22:28</publishTime>
     </File>
     <File Include="bin/Newtonsoft.Json.dll">
       <publishTime>07/16/2018 16:26:02</publishTime>
@@ -244,10 +244,10 @@ editando este archivo MSBuild. Para conocer más acerca de esto, visite http://g
       <publishTime>07/16/2018 16:26:16</publishTime>
     </File>
     <File Include="bin/WebApiCaliddaLectura.dll">
-      <publishTime>10/30/2020 10:56:22</publishTime>
+      <publishTime>07/18/2023 23:22:29</publishTime>
     </File>
     <File Include="bin/WebApiCaliddaLectura.pdb">
-      <publishTime>10/30/2020 10:56:22</publishTime>
+      <publishTime>07/18/2023 23:22:29</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>07/16/2018 16:26:20</publishTime>
@@ -283,7 +283,7 @@ editando este archivo MSBuild. Para conocer más acerca de esto, visite http://g
       <publishTime>07/18/2018 16:48:21</publishTime>
     </File>
     <File Include="packages.config">
-      <publishTime>07/16/2018 16:26:50</publishTime>
+      <publishTime>05/29/2023 23:06:21</publishTime>
     </File>
     <File Include="Scripts/bootstrap.js">
       <publishTime>07/16/2018 16:26:01</publishTime>
@@ -340,7 +340,7 @@ editando este archivo MSBuild. Para conocer más acerca de esto, visite http://g
       <publishTime>07/16/2018 16:25:48</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>10/30/2020 10:56:23</publishTime>
+      <publishTime>07/18/2023 23:22:30</publishTime>
     </File>
   </ItemGroup>
 </Project>
