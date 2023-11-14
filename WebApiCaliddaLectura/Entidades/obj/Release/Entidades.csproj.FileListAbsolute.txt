@@ -22,7 +22,13 @@ D:\VISUAL\ProyectoVeritas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.d
 D:\VISUAL\ProyectoVeritas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.pdb
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\bin\Release\Entidades.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\bin\Release\Entidades.pdb
-D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.csprojAssemblyReference.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.csproj.CoreCompileInputs.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.pdb
+D:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.csproj.AssemblyReference.cache
+E:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\bin\Release\Entidades.dll
+E:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\bin\Release\Entidades.pdb
+E:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.csproj.AssemblyReference.cache
+E:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.csproj.CoreCompileInputs.cache
+E:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.dll
+E:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Release\Entidades.pdb

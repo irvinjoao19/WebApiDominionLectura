@@ -451,8 +451,8 @@ D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\bin
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\bin\es\Microsoft.Owin.Security.Twitter.resources.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\bin\es\Microsoft.Owin.Security.MicrosoftAccount.resources.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\bin\es\System.Web.Http.Owin.resources.dll
-D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\obj\Debug\WebApiCaliddaLectura.csprojAssemblyReference.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\obj\Debug\WebApiCaliddaLectura.csproj.CoreCompileInputs.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\obj\Debug\WebApiCaliddaLectura.csproj.CopyComplete
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\obj\Debug\WebApiCaliddaLectura.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\obj\Debug\WebApiCaliddaLectura.pdb
+D:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\WebApiCaliddaLectura\obj\Debug\WebApiCaliddaLectura.csproj.AssemblyReference.cache

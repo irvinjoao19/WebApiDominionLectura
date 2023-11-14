@@ -23,7 +23,7 @@ D:\VISUAL\ProyectoVeritas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.dll
 D:\VISUAL\ProyectoVeritas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.pdb
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\bin\Debug\Entidades.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\bin\Debug\Entidades.pdb
-D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.csprojAssemblyReference.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.csproj.CoreCompileInputs.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.pdb
+D:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Entidades\obj\Debug\Entidades.csproj.AssemblyReference.cache

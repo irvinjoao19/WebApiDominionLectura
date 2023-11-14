@@ -36,8 +36,8 @@ D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\bin\Debug\Negoci
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\bin\Debug\Negocio.pdb
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\bin\Debug\Entidades.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\bin\Debug\Entidades.pdb
-D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\obj\Debug\Negocio.csprojAssemblyReference.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\obj\Debug\Negocio.csproj.CoreCompileInputs.cache
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\obj\Debug\Negocio.csproj.CopyComplete
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\obj\Debug\Negocio.dll
 D:\VISUAL\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\obj\Debug\Negocio.pdb
+D:\Visual\ProyectoDominionLecturas\WebApiCaliddaLectura\Negocio\obj\Debug\Negocio.csproj.AssemblyReference.cache
