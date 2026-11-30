@@ -1362,5 +1362,58 @@ namespace Negocio
                 throw e;
             }
         }
+
+        public static void InsertarFotoRegistro(FotoRegistro foto)
+        {
+            using (SqlConnection cn = new SqlConnection(db))
+            {
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("USP_INSERTAR_FOTO_REGISTRO", cn))
+                {
+                    cmd.CommandTimeout = 0;
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@registroId",    SqlDbType.Int).Value          = foto.registroId;
+                    cmd.Parameters.Add("@operarioId",    SqlDbType.Int).Value          = foto.operarioId;
+                    cmd.Parameters.Add("@nombreArchivo", SqlDbType.NVarChar, 500).Value = foto.nombreArchivo;
+                    cmd.Parameters.Add("@sha256",        SqlDbType.Char, 64).Value     = foto.sha256;
+                    cmd.Parameters.Add("@tamanoBytes",   SqlDbType.BigInt).Value       = foto.tamanoBytes;
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public static List<FotoRegistro> GetFotosRecibidas(int? registroId, int? operarioId, string fecha)
+        {
+            var fotos = new List<FotoRegistro>();
+            using (SqlConnection cn = new SqlConnection(db))
+            {
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("USP_FOTOS_RECIBIDAS", cn))
+                {
+                    cmd.CommandTimeout = 0;
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@registroId", SqlDbType.Int).Value  = (object)registroId ?? DBNull.Value;
+                    cmd.Parameters.Add("@operarioId", SqlDbType.Int).Value  = (object)operarioId ?? DBNull.Value;
+                    cmd.Parameters.Add("@fecha",      SqlDbType.Date).Value = string.IsNullOrEmpty(fecha) ? (object)DBNull.Value : fecha;
+
+                    SqlDataReader rd = cmd.ExecuteReader();
+                    while (rd.Read())
+                    {
+                        fotos.Add(new FotoRegistro
+                        {
+                            fotoId        = rd.GetInt32(0),
+                            registroId    = rd.GetInt32(1),
+                            operarioId    = rd.GetInt32(2),
+                            nombreArchivo = rd.GetString(3),
+                            sha256        = rd.GetString(4),
+                            tamanoBytes   = rd.GetInt64(5),
+                            fechaRecepcion = rd.GetDateTime(6)
+                        });
+                    }
+                    rd.Close();
+                }
+            }
+            return fotos;
+        }
     }
 }

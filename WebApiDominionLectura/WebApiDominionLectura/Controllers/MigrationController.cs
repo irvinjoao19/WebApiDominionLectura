@@ -299,25 +299,78 @@ namespace WebApiFenosa.Controllers
         [Route("SaveFile")]
         [HttpPost]
         public IHttpActionResult SaveFile()
-         {
-             try
-             {
-                 GuardarArchivo model = new GuardarArchivo(HttpContext.Current);
-             
-                 if (model.Foto != null)
-                 {
-                     var data = GuardarArchivo.SaveFile(path, model.Foto);
-                     return Ok("Enviado");             
-                 }
-                 else
-                 {
-                     return BadRequest("Error intentarlo de nuevo");
-                 }
-             }
-             catch (Exception ex)
-             {
-                 return BadRequest(ex.Message);
-             }
+        {
+            try
+            {
+                GuardarArchivo model = new GuardarArchivo(HttpContext.Current);
+
+                if (model.Foto != null)
+                {
+                    GuardarArchivo.SaveFile(path, model.Foto);
+                    return Ok("Enviado");
+                }
+                else
+                {
+                    return BadRequest("Error intentarlo de nuevo");
+                }
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [Route("SaveFileV2")]
+        public IHttpActionResult SaveFileV2()
+        {
+            try
+            {
+                var archivos = HttpContext.Current.Request.Files;
+                if (archivos.Count == 0)
+                    return BadRequest("No se recibió ningún archivo.");
+
+                int registroId, operarioId;
+                int.TryParse(HttpContext.Current.Request.Form["registroId"], out registroId);
+                int.TryParse(HttpContext.Current.Request.Form["operarioId"], out operarioId);
+
+                var resultados = new List<FotoRegistroRespuesta>();
+                for (int i = 0; i < archivos.Count; i++)
+                {
+                    FotoRegistroRespuesta resultado = GuardarArchivo.SaveFileV2(path, archivos[i]);
+                    if (resultado.guardado)
+                    {
+                        MigrationDA.InsertarFotoRegistro(new FotoRegistro
+                        {
+                            registroId    = registroId,
+                            operarioId    = operarioId,
+                            nombreArchivo = resultado.nombreArchivo,
+                            sha256        = resultado.sha256,
+                            tamanoBytes   = archivos[i].ContentLength
+                        });
+                    }
+                    resultados.Add(resultado);
+                }
+                return Ok(resultados);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet]
+        [Route("FotosRecibidas")]
+        public IHttpActionResult FotosRecibidas(int? registroId = null, int? operarioId = null, string fecha = null)
+        {
+            try
+            {
+                return Ok(MigrationDA.GetFotosRecibidas(registroId, operarioId, fecha));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
 
