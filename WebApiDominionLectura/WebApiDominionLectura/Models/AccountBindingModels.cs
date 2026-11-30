@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
 
-namespace WebApiCaliddaLectura.Models
+namespace WebApiDominionLectura.Models
 {
     // Modelos usados como parámetros para las acciones de AccountController.
 

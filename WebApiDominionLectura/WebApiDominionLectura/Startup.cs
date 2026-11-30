@@ -4,9 +4,9 @@ using System.Linq;
 using Microsoft.Owin;
 using Owin;
 
-[assembly: OwinStartup(typeof(WebApiCaliddaLectura.Startup))]
+[assembly: OwinStartup(typeof(WebApiDominionLectura.Startup))]
 
-namespace WebApiCaliddaLectura
+namespace WebApiDominionLectura
 {
     public partial class Startup
     {

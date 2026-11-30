@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
 VisualStudioVersion = 12.0.30723.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApiCaliddaLectura", "WebApiCaliddaLectura\WebApiCaliddaLectura.csproj", "{3C27D47E-D443-4CE6-A685-896A809B8476}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApiDominionLectura", "WebApiDominionLectura\WebApiDominionLectura.csproj", "{3C27D47E-D443-4CE6-A685-896A809B8476}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entidades", "Entidades\Entidades.csproj", "{C6B1A453-1C1A-407A-81B9-8906D94CC2D3}"
 EndProject

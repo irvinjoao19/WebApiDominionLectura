@@ -11,10 +11,10 @@ using System.Net.Http.Headers;
 using System.Web.Http;
 using System.Web.Http.Controllers;
 using System.Web.Http.Description;
-using WebApiCaliddaLectura.Areas.HelpPage.ModelDescriptions;
-using WebApiCaliddaLectura.Areas.HelpPage.Models;
+using WebApiDominionLectura.Areas.HelpPage.ModelDescriptions;
+using WebApiDominionLectura.Areas.HelpPage.Models;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage
+namespace WebApiDominionLectura.Areas.HelpPage
 {
     public static class HelpPageConfigurationExtensions
     {

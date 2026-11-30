@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Net.Http.Headers;
 using System.Web.Http.Description;
-using WebApiCaliddaLectura.Areas.HelpPage.ModelDescriptions;
+using WebApiDominionLectura.Areas.HelpPage.ModelDescriptions;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage.Models
+namespace WebApiDominionLectura.Areas.HelpPage.Models
 {
     /// <summary>
     /// The model that represents an API displayed on the help page.

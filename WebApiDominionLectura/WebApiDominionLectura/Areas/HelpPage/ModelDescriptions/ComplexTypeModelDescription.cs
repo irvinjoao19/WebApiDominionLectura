@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage.ModelDescriptions
+namespace WebApiDominionLectura.Areas.HelpPage.ModelDescriptions
 {
     public class ComplexTypeModelDescription : ModelDescription
     {

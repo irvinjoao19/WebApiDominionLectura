@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage.ModelDescriptions
+namespace WebApiDominionLectura.Areas.HelpPage.ModelDescriptions
 {
     public interface IModelDocumentationProvider
     {

@@ -1,7 +1,7 @@
 using System.Web.Http;
 using System.Web.Mvc;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage
+namespace WebApiDominionLectura.Areas.HelpPage
 {
     public class HelpPageAreaRegistration : AreaRegistration
     {

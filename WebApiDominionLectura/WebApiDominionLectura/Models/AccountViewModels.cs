@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace WebApiCaliddaLectura.Models
+namespace WebApiDominionLectura.Models
 {
     // Modelos devueltos por las acciones de AccountController.
 

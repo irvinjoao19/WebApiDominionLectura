@@ -8,10 +8,10 @@ using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.Google;
 using Microsoft.Owin.Security.OAuth;
 using Owin;
-using WebApiCaliddaLectura.Providers;
-using WebApiCaliddaLectura.Models;
+using WebApiDominionLectura.Providers;
+using WebApiDominionLectura.Models;
 
-namespace WebApiCaliddaLectura
+namespace WebApiDominionLectura
 {
     public partial class Startup
     {

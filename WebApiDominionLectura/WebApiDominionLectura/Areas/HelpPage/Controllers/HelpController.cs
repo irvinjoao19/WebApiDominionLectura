@@ -1,10 +1,10 @@
 using System;
 using System.Web.Http;
 using System.Web.Mvc;
-using WebApiCaliddaLectura.Areas.HelpPage.ModelDescriptions;
-using WebApiCaliddaLectura.Areas.HelpPage.Models;
+using WebApiDominionLectura.Areas.HelpPage.ModelDescriptions;
+using WebApiDominionLectura.Areas.HelpPage.Models;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage.Controllers
+namespace WebApiDominionLectura.Areas.HelpPage.Controllers
 {
     /// <summary>
     /// The controller that will handle requests for the help page.

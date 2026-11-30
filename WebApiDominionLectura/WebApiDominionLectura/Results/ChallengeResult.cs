@@ -7,7 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Http;
 
-namespace WebApiCaliddaLectura.Results
+namespace WebApiDominionLectura.Results
 {
     public class ChallengeResult : IHttpActionResult
     {

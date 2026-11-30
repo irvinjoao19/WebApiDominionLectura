@@ -1,6 +1,6 @@
 using System;
 
-namespace WebApiCaliddaLectura.Areas.HelpPage.ModelDescriptions
+namespace WebApiDominionLectura.Areas.HelpPage.ModelDescriptions
 {
     /// <summary>
     /// Describes a type model.

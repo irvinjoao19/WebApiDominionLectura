@@ -7,7 +7,7 @@ using Microsoft.Owin.Security.OAuth;
 using Newtonsoft.Json.Serialization;
 using System.Net.Http.Headers;
 
-namespace WebApiCaliddaLectura
+namespace WebApiDominionLectura
 {
     public static class WebApiConfig
     {

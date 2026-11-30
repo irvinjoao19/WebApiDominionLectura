@@ -1,7 +1,7 @@
 ﻿using System.Web;
 using System.Web.Optimization;
 
-namespace WebApiCaliddaLectura
+namespace WebApiDominionLectura
 {
     public class BundleConfig
     {

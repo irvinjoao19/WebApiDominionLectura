@@ -9,9 +9,9 @@ using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.OAuth;
-using WebApiCaliddaLectura.Models;
+using WebApiDominionLectura.Models;
 
-namespace WebApiCaliddaLectura.Providers
+namespace WebApiDominionLectura.Providers
 {
     public class ApplicationOAuthProvider : OAuthAuthorizationServerProvider
     {

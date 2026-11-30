@@ -1,0 +1,25 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet
+*.nupkg
+**/packages/*/
+
+# Secrets — nunca commitear
+connectionStrings.config
+
+# Uploaded files (generados en runtime)
+WebApiDominionLectura/WebApiDominionLectura/Imagen/*
+!WebApiDominionLectura/WebApiDominionLectura/Imagen/.gitkeep
+
+# Publicación
+*.pubxml
+*.pubxml.user
