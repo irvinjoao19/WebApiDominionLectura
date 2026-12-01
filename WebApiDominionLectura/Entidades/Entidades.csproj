@@ -41,6 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FotoRegistro.cs" />
+    <Compile Include="FotoValidacionException.cs" />
     <Compile Include="DetalleGrupo.cs" />
     <Compile Include="Estado.cs" />
     <Compile Include="EstadoMovil.cs" />

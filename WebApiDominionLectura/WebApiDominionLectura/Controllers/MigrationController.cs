@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
+using System.Net;
 using System.Web;
 using System.Web.Http;
 namespace WebApiFenosa.Controllers
@@ -324,52 +325,92 @@ namespace WebApiFenosa.Controllers
         [Route("SaveFileV2")]
         public IHttpActionResult SaveFileV2()
         {
+            int suministroId = 0;
+
             try
             {
                 var archivos = HttpContext.Current.Request.Files;
+                var form     = HttpContext.Current.Request.Form;
+
+                // Validar campos obligatorios
                 if (archivos.Count == 0)
-                    return BadRequest("No se recibió ningún archivo.");
+                    return Content(HttpStatusCode.BadRequest,
+                        RespuestaError("FALTA_ARCHIVO", "No se recibió ningún archivo."));
 
-                int registroId, operarioId;
-                int.TryParse(HttpContext.Current.Request.Form["registroId"], out registroId);
-                int.TryParse(HttpContext.Current.Request.Form["operarioId"], out operarioId);
+                int operarioId;
+                if (!int.TryParse(form["suministroId"], out suministroId) || suministroId <= 0)
+                    return Content(HttpStatusCode.BadRequest,
+                        RespuestaError("FALTA_SUMINISTRO_ID", "El campo suministroId es obligatorio."));
 
-                var resultados = new List<FotoRegistroRespuesta>();
-                for (int i = 0; i < archivos.Count; i++)
+                if (!int.TryParse(form["operarioId"], out operarioId) || operarioId <= 0)
+                    return Content(HttpStatusCode.BadRequest,
+                        RespuestaError("FALTA_OPERARIO_ID", "El campo operarioId es obligatorio."));
+
+                string hash = form["hash"];
+                if (string.IsNullOrWhiteSpace(hash))
+                    return Content(HttpStatusCode.BadRequest,
+                        RespuestaError("FALTA_HASH", "El campo hash es obligatorio."));
+
+                long tamano;
+                if (!long.TryParse(form["tamano"], out tamano) || tamano <= 0)
+                    return Content(HttpStatusCode.BadRequest,
+                        RespuestaError("FALTA_TAMANO", "El campo tamano es obligatorio."));
+
+                FotoRegistroRespuesta resultado = GuardarArchivo.SaveFileV2(path, archivos[0], hash, tamano);
+
+                MigrationDA.InsertarFotoRegistro(new FotoRegistro
                 {
-                    FotoRegistroRespuesta resultado = GuardarArchivo.SaveFileV2(path, archivos[i]);
-                    if (resultado.guardado)
-                    {
-                        MigrationDA.InsertarFotoRegistro(new FotoRegistro
-                        {
-                            registroId    = registroId,
-                            operarioId    = operarioId,
-                            nombreArchivo = resultado.nombreArchivo,
-                            sha256        = resultado.sha256,
-                            tamanoBytes   = archivos[i].ContentLength
-                        });
-                    }
-                    resultados.Add(resultado);
-                }
-                return Ok(resultados);
+                    suministroId  = suministroId,
+                    operarioId    = operarioId,
+                    nombreArchivo = resultado.nombre,
+                    sha256        = resultado.hash,
+                    tamanoBytes   = tamano
+                });
+
+                return Ok(resultado);
+            }
+            catch (FotoValidacionException ex)
+            {
+                HttpStatusCode status = ex.Codigo == "NOMBRE_DUPLICADO"
+                    ? HttpStatusCode.Conflict
+                    : HttpStatusCode.BadRequest;
+
+                return Content(status, RespuestaError(ex.Codigo, ex.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                System.Diagnostics.Trace.TraceError(
+                    "[SaveFileV2] suministroId={0} error={1}", suministroId, ex);
+
+                return Content(HttpStatusCode.InternalServerError,
+                    RespuestaError("ERROR_SERVIDOR", "Error interno del servidor."));
             }
+        }
+
+        private static FotoRegistroRespuesta RespuestaError(string codigo, string mensaje)
+        {
+            return new FotoRegistroRespuesta { ok = false, codigo = codigo, mensaje = mensaje };
         }
 
         [HttpGet]
         [Route("FotosRecibidas")]
-        public IHttpActionResult FotosRecibidas(int? registroId = null, int? operarioId = null, string fecha = null)
+        public IHttpActionResult FotosRecibidas(int? suministroId = null, int? operarioId = null)
         {
+            if (suministroId == null || suministroId <= 0)
+                return Content(HttpStatusCode.BadRequest,
+                    RespuestaError("FALTA_SUMINISTRO_ID", "El parámetro suministroId es obligatorio."));
+
             try
             {
-                return Ok(MigrationDA.GetFotosRecibidas(registroId, operarioId, fecha));
+                return Ok(MigrationDA.GetFotosRecibidas(suministroId.Value, operarioId));
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                System.Diagnostics.Trace.TraceError(
+                    "[FotosRecibidas] suministroId={0} error={1}", suministroId, ex);
+
+                return Content(HttpStatusCode.InternalServerError,
+                    RespuestaError("ERROR_SERVIDOR", "Error interno del servidor."));
             }
         }
 

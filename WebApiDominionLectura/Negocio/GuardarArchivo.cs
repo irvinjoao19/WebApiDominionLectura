@@ -17,7 +17,7 @@ namespace Negocio
             Foto = files.Count > 0 ? files[0] : null;
         }
 
-        // Mantener para versiones antiguas de la app — nombre sanitizado
+        // Mantener para versiones antiguas de la app — no modificar
         public static string SaveFile(string url, HttpPostedFile file)
         {
             string fileName = Path.GetFileName(file.FileName);
@@ -31,65 +31,108 @@ namespace Negocio
 
         private const long MaxBytes = 10 * 1024 * 1024; // 10 MB
 
-        public static FotoRegistroRespuesta SaveFileV2(string carpetaDestino, HttpPostedFile archivo)
+        /// <summary>
+        /// Guarda una foto validando integridad (hash + tamaño) contra lo declarado por la app.
+        /// Lanza FotoValidacionException con el código correspondiente ante cualquier rechazo.
+        /// </summary>
+        public static FotoRegistroRespuesta SaveFileV2(
+            string carpetaDestino,
+            HttpPostedFile archivo,
+            string hashCliente,
+            long tamanoCliente)
         {
+            // --- Validación del archivo ---
             string nombreSanitizado = Path.GetFileName(archivo.FileName);
             if (string.IsNullOrWhiteSpace(nombreSanitizado))
-                return Fallo(null, "Nombre de archivo inválido.");
+                throw new FotoValidacionException("ARCHIVO_INVALIDO", "Nombre de archivo inválido.");
 
             string extension = Path.GetExtension(nombreSanitizado);
             if (!_extensionesValidas.Contains(extension))
-                return Fallo(nombreSanitizado, string.Format("Extensión no permitida: {0}.", extension));
+                throw new FotoValidacionException("EXTENSION_NO_PERMITIDA",
+                    string.Format("Extensión no permitida: {0}.", extension));
 
             if (archivo.ContentLength <= 0)
-                return Fallo(nombreSanitizado, "El archivo está vacío.");
+                throw new FotoValidacionException("ARCHIVO_VACIO", "El archivo está vacío.");
 
             if (archivo.ContentLength > MaxBytes)
-                return Fallo(nombreSanitizado, "El archivo supera el límite de 10 MB.");
+                throw new FotoValidacionException("ARCHIVO_DEMASIADO_GRANDE",
+                    "El archivo supera el límite de 10 MB.");
 
-            string tempPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + extension);
-            archivo.SaveAs(tempPath);
+            // Temporal dentro de la carpeta destino para garantizar File.Move atómico
+            string carpetaTmp = Path.Combine(carpetaDestino, ".tmp");
+            Directory.CreateDirectory(carpetaTmp);
+            string tempPath = Path.Combine(carpetaTmp, Guid.NewGuid().ToString("N") + extension);
 
-            string sha256;
             try
             {
-                sha256 = ComputarSha256(tempPath);
-            }
-            catch
-            {
-                File.Delete(tempPath);
-                return Fallo(nombreSanitizado, "Error al procesar el archivo.");
-            }
+                // Hash + guardado en una sola pasada (evita leer el archivo dos veces)
+                string sha256Real;
+                long tamanoReal;
 
-            string nombreFinal = nombreSanitizado;
-            string rutaDestino = Path.Combine(carpetaDestino, nombreFinal);
-
-            if (File.Exists(rutaDestino))
-            {
-                if (ComputarSha256(rutaDestino) == sha256)
+                using (var sha = SHA256.Create())
+                using (var input = archivo.InputStream)
+                using (var output = File.Create(tempPath))
                 {
-                    File.Delete(tempPath);
-                    return new FotoRegistroRespuesta
+                    var buffer = new byte[81920]; // 80 KB
+                    int leidos;
+                    long total = 0;
+                    while ((leidos = input.Read(buffer, 0, buffer.Length)) > 0)
                     {
-                        guardado = true,
-                        nombreArchivo = nombreFinal,
-                        sha256 = sha256,
-                        mensaje = "Foto ya recibida anteriormente."
-                    };
+                        sha.TransformBlock(buffer, 0, leidos, null, 0);
+                        output.Write(buffer, 0, leidos);
+                        total += leidos;
+                    }
+                    sha.TransformFinalBlock(new byte[0], 0, 0);
+                    sha256Real = BitConverter.ToString(sha.Hash).Replace("-", "").ToLowerInvariant();
+                    tamanoReal = total;
                 }
-                // Mismo nombre, contenido diferente: agregar prefijo con los primeros 8 chars del hash
-                nombreFinal = sha256.Substring(0, 8) + "_" + nombreSanitizado;
-                rutaDestino = Path.Combine(carpetaDestino, nombreFinal);
-            }
 
-            File.Move(tempPath, rutaDestino);
-            return new FotoRegistroRespuesta
+                // Verificar integridad contra lo declarado por la app
+                if (tamanoReal != tamanoCliente || sha256Real != hashCliente)
+                    throw new FotoValidacionException("HASH_MISMATCH",
+                        "El hash o tamaño del archivo no coincide con lo declarado.");
+
+                string rutaDestino = Path.Combine(carpetaDestino, nombreSanitizado);
+
+                if (File.Exists(rutaDestino))
+                {
+                    string sha256Existente = ComputarSha256(rutaDestino);
+
+                    if (sha256Existente == sha256Real)
+                    {
+                        // Idempotente: mismo archivo ya recibido — el finally borra el temporal
+                        return new FotoRegistroRespuesta
+                        {
+                            ok      = true,
+                            nombre  = nombreSanitizado,
+                            hash    = sha256Real,
+                            codigo  = null,
+                            mensaje = "Foto ya recibida anteriormente."
+                        };
+                    }
+
+                    // Mismo nombre, contenido diferente → no renombrar, rechazar
+                    throw new FotoValidacionException("NOMBRE_DUPLICADO",
+                        "Ya existe un archivo con ese nombre y contenido diferente.");
+                }
+
+                File.Move(tempPath, rutaDestino);
+                tempPath = null; // archivo movido correctamente, el finally no tiene nada que borrar
+
+                return new FotoRegistroRespuesta
+                {
+                    ok      = true,
+                    nombre  = nombreSanitizado,
+                    hash    = sha256Real,
+                    codigo  = null,
+                    mensaje = "Archivo guardado."
+                };
+            }
+            finally
             {
-                guardado = true,
-                nombreArchivo = nombreFinal,
-                sha256 = sha256,
-                mensaje = "Archivo guardado."
-            };
+                if (tempPath != null && File.Exists(tempPath))
+                    File.Delete(tempPath);
+            }
         }
 
         private static string ComputarSha256(string rutaArchivo)
@@ -101,11 +144,6 @@ namespace Negocio
                     .Replace("-", "")
                     .ToLowerInvariant();
             }
-        }
-
-        private static FotoRegistroRespuesta Fallo(string nombre, string mensaje)
-        {
-            return new FotoRegistroRespuesta { guardado = false, nombreArchivo = nombre, mensaje = mensaje };
         }
     }
 }

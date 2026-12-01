@@ -1372,19 +1372,19 @@ namespace Negocio
                 {
                     cmd.CommandTimeout = 0;
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.Add("@registroId",    SqlDbType.Int).Value          = foto.registroId;
-                    cmd.Parameters.Add("@operarioId",    SqlDbType.Int).Value          = foto.operarioId;
+                    cmd.Parameters.Add("@suministroId",  SqlDbType.Int).Value           = foto.suministroId;
+                    cmd.Parameters.Add("@operarioId",    SqlDbType.Int).Value           = foto.operarioId;
                     cmd.Parameters.Add("@nombreArchivo", SqlDbType.NVarChar, 500).Value = foto.nombreArchivo;
-                    cmd.Parameters.Add("@sha256",        SqlDbType.Char, 64).Value     = foto.sha256;
-                    cmd.Parameters.Add("@tamanoBytes",   SqlDbType.BigInt).Value       = foto.tamanoBytes;
+                    cmd.Parameters.Add("@sha256",        SqlDbType.Char, 64).Value      = foto.sha256;
+                    cmd.Parameters.Add("@tamanoBytes",   SqlDbType.BigInt).Value        = foto.tamanoBytes;
                     cmd.ExecuteNonQuery();
                 }
             }
         }
 
-        public static List<FotoRegistro> GetFotosRecibidas(int? registroId, int? operarioId, string fecha)
+        public static List<FotoRecibida> GetFotosRecibidas(int suministroId, int? operarioId = null)
         {
-            var fotos = new List<FotoRegistro>();
+            var fotos = new List<FotoRecibida>();
             using (SqlConnection cn = new SqlConnection(db))
             {
                 cn.Open();
@@ -1392,22 +1392,16 @@ namespace Negocio
                 {
                     cmd.CommandTimeout = 0;
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.Add("@registroId", SqlDbType.Int).Value  = (object)registroId ?? DBNull.Value;
-                    cmd.Parameters.Add("@operarioId", SqlDbType.Int).Value  = (object)operarioId ?? DBNull.Value;
-                    cmd.Parameters.Add("@fecha",      SqlDbType.Date).Value = string.IsNullOrEmpty(fecha) ? (object)DBNull.Value : fecha;
+                    cmd.Parameters.Add("@suministroId", SqlDbType.Int).Value = suministroId;
+                    cmd.Parameters.Add("@operarioId",   SqlDbType.Int).Value = (object)operarioId ?? DBNull.Value;
 
                     SqlDataReader rd = cmd.ExecuteReader();
                     while (rd.Read())
                     {
-                        fotos.Add(new FotoRegistro
+                        fotos.Add(new FotoRecibida
                         {
-                            fotoId        = rd.GetInt32(0),
-                            registroId    = rd.GetInt32(1),
-                            operarioId    = rd.GetInt32(2),
-                            nombreArchivo = rd.GetString(3),
-                            sha256        = rd.GetString(4),
-                            tamanoBytes   = rd.GetInt64(5),
-                            fechaRecepcion = rd.GetDateTime(6)
+                            nombre = rd.GetString(0),
+                            hash   = rd.GetString(1)
                         });
                     }
                     rd.Close();
